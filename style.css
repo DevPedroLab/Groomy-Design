@@ -1,0 +1,322 @@
+
+        @import url("https://fonts.googleapis.com/css2?family=Cal+Sans&family=Climate+Crisis&family=Outfit:wght@100..900&display=swap");
+
+        :root {
+            --primary: rgb(10, 10, 10);
+            --secondary: rgb(13, 13, 13);
+            --catch: rgb(18, 18, 18);
+            --green-accent: rgb(195, 255, 225);
+            --text-color: rgb(255, 255, 255);
+            --paragraph: "Outfit", Sans-Serif;
+            --header: "Climate Crisis", Sans-Serif;
+            --section-title: "Cal Sans", Sans-Serif;
+            --button-bg: rgba(195, 255, 225, 0.1);
+            --ac-button-bg: rgba(195, 255, 225, 0.25);
+            --card-bg: rgb(26, 26, 26);
+            --gold: rgb(255, 215, 120);
+            --shadow: rgba(0, 0, 0, 0.064);
+            --click-theme: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: default;
+            color: var(--text-color);
+            font-family: var(--paragraph);
+        }
+
+        body {
+            background: var(--primary);
+        }
+
+        @keyframes logo-gradient {
+            from {
+                background: linear-gradient(45deg, var(--text-color), var(--green-accent));
+                background-clip: text;
+            }
+
+            to {
+                background: linear-gradient(-45deg, var(--text-color), var(--green-accent));
+                background-clip: text;
+            }
+        }
+
+        h1 {
+            animation: logo-gradient 4s infinite ease;
+            font-family: var(--header);
+            -webkit-background-clip: text;
+            background-clip: text;
+            transition: all 0.25s ease, background 1s ease;
+            color: transparent;
+        }
+
+        h2 {
+            font-family: var(--section-title);
+        }
+
+        header,
+        footer {
+            z-index: 10;
+            position: fixed;
+            width: 100vw;
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: center;
+            background: var(--secondary);
+            padding: 2rem 1.5rem;
+            border-bottom: solid 3px var(--catch);
+            gap: 4rem;
+        }
+
+        footer {
+            border-bottom: none;
+            border-top: solid 3px var(--catch);
+            position: fixed;
+            top: calc(100vh - 6rem);
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        footer span {
+            padding: 8px 2.5rem;
+        }
+
+        section {
+            margin: 1.1rem;
+            background: var(--catch);
+            border-radius: 15px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.25rem;
+        }
+
+        @keyframes slide-y {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-card {
+            transition: transform 0.1s ease;
+            animation: slide-y 1s 1 ease;
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            gap: 2rem;
+        }
+
+        .space {
+            height: 7rem;
+        }
+
+        button {
+            padding: 1rem 1.5rem;
+            background-color: var(--button-bg);
+            text-transform: uppercase;
+            border: none;
+            border-radius: 15px;
+            margin-top: 0.75rem;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 25px var(--shadow);
+        }
+
+        button:active {
+            background: var(--ac-button-bg);
+        }
+
+        @keyframes slide-x {
+            from {
+                opacity: 0;
+                transform: translateX(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .wallpaper {
+            margin: 0;
+            border-radius: 0;
+            padding: 3rem 1.5rem;
+            transition: transform 0.1s ease;
+            animation: slide-x 1s 1 ease;
+        }
+
+        .card {
+            width: 100%;
+            background: var(--card-bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 1rem;
+            padding: 2rem 1.5rem;
+            border-radius: 15px;
+        }
+
+        .flex-items {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .star {
+            margin-left: 8px;
+            color: var(--gold);
+            transition: transform 0.4s ease;
+        }
+
+        .card .star:nth-of-type(3) {
+            transform: scale(1.25);
+            filter: drop-shadow(0 0 35px var(--gold));
+        }
+
+        .star:hover {
+            transform: scale(1.25);
+        }
+
+        aside {
+            transition: transform 0.75s ease;
+            height: 100vh;
+            width: 75vw;
+            background: var(--secondary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            position: fixed;
+            z-index: 20;
+        }
+
+        a {
+            cursor: pointer;
+            -webkit-tap-highlight-color: var(--click-theme);
+            text-decoration: none;
+            border-left: solid 1.5px white;
+            padding-left: 9px;
+        }
+
+        .organize-items {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1rem;
+            transform: scale(1.2);
+        }
+
+        #aside-logo {
+            margin: 3rem 0;
+            transform: scale(1.2);
+        }
+
+        @media (min-width: 1200px) {
+
+            #aside-logo,
+            .organize-items {
+                transform: scale(1.25);
+            }
+
+            #aside-logo {
+                margin: 6rem 0;
+            }
+        }
+
+        .x-sidebar {
+            transform: scale(1.5);
+            position: absolute;
+            top: 45px;
+            left: 35px;
+        }
+
+        aside.closed {
+            transform: translateX(-100%);
+        }
+
+        aside.opened {
+            transform: translateX(0);
+        }
+
+        .aside-actions {
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            padding: 10px;
+        }
+
+        .cursor-line {
+            color: var(--green-accent);
+            transition: all 0.25s ease;
+        }
+
+        #typing-text {
+            transition: all 0.25s ease;
+        }
+
+        details {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        details summary,
+        details p {
+            color: var(--text-color);
+        }
+
+        details summary {
+            margin: 1rem 0;
+            list-style: none;
+        }
+
+        details .icon {
+            color: var(--text-color);
+            position: absolute;
+            left: 85%;
+            transition: transform 0.5s ease;
+        }
+
+        details[open] .icon {
+            transform: rotate(-180deg);
+        }
+
+        hr {
+            border: solid 1px var(--green-accent);
+            width: 100%;
+            opacity: 0.25;
+            border-radius: 100%;
+        }
+
+        .utility-icons-contact {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 100%;
+            margin: 1rem 0;
+        }
